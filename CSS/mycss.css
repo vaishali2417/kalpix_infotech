@@ -8,10 +8,7 @@
 
 @charset "UTF-8";
 
-/*--------------------------------------------------------------
-# Font & Color Variables
-# Help: https://bootstrapmade.com/color-system/
---------------------------------------------------------------*/
+
 /* Fonts */
 :root {
   --default-font: "Roboto",  system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
@@ -4212,3 +4209,111 @@ section,
 .starter-section {
   /* Add your styles here */
 }
+/* whatsapp and calling button css */
+  .floating-btn {
+    position: fixed;
+    bottom: 85px; /* दोनों बटन्स को एक ही लेवल पर ऊपर सेट किया गया है */
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    z-index: 9999;
+  }
+
+  .floating-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    color: #ffffff;
+  }
+
+  .floating-btn svg {
+    width: 28px;
+    height: 28px;
+    fill: currentColor;
+  }
+
+  /* Bottom-Left Call Button (Kalpix Brand Purple) */
+  .call-btn {
+    left: 24px;
+    background-color: #6610f2;
+  }
+
+  /* Bottom-Right WhatsApp Button */
+  .whatsapp-btn {
+    right: 24px;
+    background-color: #25D366;
+  }
+
+  /* Desktop Hover Text Labels */
+  .btn-tooltip {
+    position: absolute;
+    background-color: #212529;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 6px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    pointer-events: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  /* Tooltip position for Left Call Button */
+  .call-btn .btn-tooltip {
+    left: 68px;
+    transform: translateX(-8px);
+  }
+
+  .call-btn:hover .btn-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+  }
+
+  /* Tooltip position for Right WhatsApp Button */
+  .whatsapp-btn .btn-tooltip {
+    right: 68px;
+    transform: translateX(8px);
+  }
+
+  .whatsapp-btn:hover .btn-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+  }
+
+  /* Responsive adjustments for Mobile & Tablet Screens */
+  @media (max-width: 768px) {
+    .floating-btn {
+      bottom: 75px; /* मोबाइल पर भी दोनों बटन एक ही ऊंचाई पर रहेंगे */
+      width: 50px;
+      height: 50px;
+    }
+
+    .floating-btn svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .call-btn {
+      left: 16px;
+    }
+
+    .whatsapp-btn {
+      right: 16px;
+    }
+
+    /* Hide hover labels on touch screens */
+    .btn-tooltip {
+      display: none;
+    }
+  }
